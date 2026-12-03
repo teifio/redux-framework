@@ -263,12 +263,15 @@ if ( ! class_exists( 'Redux_Extension_Custom_Fonts' ) ) {
 		 * @return array
 		 */
 		public function custom_upload_mimes( array $existing_mimes = array() ): array {
+			if ( ! function_exists( 'wp_get_current_user' ) || ! Redux_Helpers::current_user_can( $this->parent->args['page_permissions'] ) ) {
+				return $existing_mimes;
+			}
+
 			$existing_mimes['ttf']   = 'font/ttf';
 			$existing_mimes['otf']   = 'font/otf';
 			$existing_mimes['eot']   = 'application/vnd.ms-fontobject';
 			$existing_mimes['woff']  = 'application/font-woff';
 			$existing_mimes['woff2'] = 'application/font-woff2';
-			$existing_mimes['svg']   = 'image/svg+xml';
 			$existing_mimes['zip']   = 'application/zip';
 
 			return $existing_mimes;
