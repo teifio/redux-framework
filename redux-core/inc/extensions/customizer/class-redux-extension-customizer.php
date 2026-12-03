@@ -182,14 +182,18 @@ if ( ! class_exists( 'Redux_Extension_Customizer', false ) ) {
 				}
 
 				if ( isset( $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['nonce'] ) ), 'redux_customer_nonce' ) && isset( $_POST['opt_name'] ) && '' !== $_POST['opt_name'] ) {
-					$redux = Redux::instance( sanitize_text_field( wp_unslash( $_POST['opt_name'] ) ) );
+					if ( sanitize_text_field( wp_unslash( $_POST['opt_name'] ) ) !== $this->parent->args['opt_name'] ) {
+						wp_die( esc_html__( 'You do not have permission to perform this action.', 'redux-framework' ) );
+					}
 
-					$post_data = wp_unslash( $_POST['data'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+					$redux = $this->parent;
+
+					$post_data = isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
 					// New method to avoid input_var nonsense.  Thanks @harunbasic.
 					$values = Redux_Functions_Ex::parse_str( $post_data );
 
-					$all_options = get_option( sanitize_text_field( wp_unslash( $_POST['opt_name'] ) ) );
+					$all_options = get_option( $redux->args['opt_name'] );
 
 					$values = wp_parse_args( $values, $all_options );
 
