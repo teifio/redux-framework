@@ -1130,17 +1130,27 @@ if ( ! class_exists( 'Redux_Extension_Metaboxes', false ) ) {
 					}
 				}
 
-				if ( isset( $this->meta[ $id ][ $this->parent->args['opt_name'] ] ) ) {
-					$data = maybe_unserialize( $this->meta[ $id ][ $this->parent->args['opt_name'] ] );
+				$legacy_key = $this->parent->args['opt_name'];
 
-					foreach ( $data as $key => $value ) {
-						$this->meta[ $id ][ $key ] = $value;
-						update_post_meta( $id, $key, $value );
+				if ( isset( $this->meta[ $id ][ $legacy_key ] ) && is_array( $this->meta[ $id ][ $legacy_key ] ) ) {
+					$fields = $this->collect_declared_fields( $this->boxes, false );
+
+					if ( ! empty( $fields['allowed'] ) ) {
+						foreach ( $this->meta[ $id ][ $legacy_key ] as $key => $value ) {
+							if ( ! isset( $fields['allowed'][ $key ] ) ) {
+								continue;
+							}
+
+							$this->meta[ $id ][ $key ] = $value;
+							update_post_meta( $id, $key, $value );
+						}
+
+						if ( ! isset( $fields['allowed'][ $legacy_key ] ) ) {
+							unset( $this->meta[ $id ][ $legacy_key ] );
+						}
+
+						delete_post_meta( $id, $legacy_key );
 					}
-
-					unset( $this->meta[ $id ][ $this->parent->args['opt_name'] ] );
-
-					delete_post_meta( $id, $this->parent->args['opt_name'] );
 				}
 			}
 
