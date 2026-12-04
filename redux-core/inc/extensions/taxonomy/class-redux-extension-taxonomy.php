@@ -239,6 +239,8 @@ if ( ! class_exists( 'Redux_Extension_Taxonomy' ) ) {
 			$this->taxonomy_type = isset( $_GET['taxonomy'] ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : '';
 			// phpcs:enable WordPress.Security.NonceVerification
 
+			$this->sections = array();
+
 			foreach ( $this->terms as $bk => $term ) {
 
 				// If the tag_ids for this term are set, we're limiting to the current tag id.
@@ -256,7 +258,7 @@ if ( ! class_exists( 'Redux_Extension_Taxonomy' ) ) {
 				}
 
 				if ( ! empty( $term['sections'] ) ) {
-					$this->sections         = $term['sections'];
+					$this->sections         = array_merge( $this->sections, array_values( $term['sections'] ) );
 					$this->parent->sections = array_merge( $this->parent->sections, $term['sections'] );
 
 					$this->taxonomy_types = wp_parse_args( $this->taxonomy_types, $term['taxonomy_types'] );
