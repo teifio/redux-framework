@@ -196,7 +196,7 @@ if ( ! class_exists( 'Redux_Gradient_Filters' ) ) {
 				return $data;
 			}
 
-			$angle = is_numeric( $data['gradient-angle'] ?? '' ) ? $data['gradient-angle'] + 0 : 0;
+			$angle = is_numeric( $data['gradient-angle'] ?? '' ) ? (float) $data['gradient-angle'] : 0;
 
 			$w3c_angle = abs( $angle - 450 ) % 360;
 
