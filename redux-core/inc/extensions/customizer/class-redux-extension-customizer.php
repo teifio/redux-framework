@@ -5,7 +5,7 @@
  *
  * @package ReduxFramework/Extentions
  * @class Redux_Extension_Customizer
- * @version 4.5.18
+ * @version 4.5.20
  * @noinspection PhpIgnoredClassAliasDeclaration
  */
 
@@ -181,14 +181,14 @@ if ( ! class_exists( 'Redux_Extension_Customizer', false ) ) {
 					wp_die( esc_html__( 'You do not have permission to perform this action.', 'redux-framework' ) );
 				}
 
-				if ( isset( $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['nonce'] ) ), 'redux_customer_nonce' ) && isset( $_POST['opt_name'] ) && '' !== $_POST['opt_name'] ) {
+				if ( isset( $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['nonce'] ) ), 'redux_customer_nonce' ) && isset( $_POST['opt_name'] ) && '' !== $_POST['opt_name'] && isset( $_POST['data'] ) && is_string( $_POST['data'] ) && '' !== $_POST['data'] ) {
 					if ( sanitize_text_field( wp_unslash( $_POST['opt_name'] ) ) !== $this->parent->args['opt_name'] ) {
 						wp_die( esc_html__( 'You do not have permission to perform this action.', 'redux-framework' ) );
 					}
 
 					$redux = $this->parent;
 
-					$post_data = isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+					$post_data = wp_unslash( $_POST['data'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
 					// New method to avoid input_var nonsense.  Thanks @harunbasic.
 					$values = Redux_Functions_Ex::parse_str( $post_data );

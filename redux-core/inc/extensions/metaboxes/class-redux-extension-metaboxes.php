@@ -6,7 +6,7 @@
  * @author  Dovy Paukstys <dovy@reduxframework.com> & Kevin Provance <kevin.provance@gmail.com>
  * @class   Redux_Extension_Metaboxes
  *
- * @version 4.5.18
+ * @version 4.5.20
  */
 
 defined( 'ABSPATH' ) || exit;

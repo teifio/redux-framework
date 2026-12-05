@@ -5,7 +5,7 @@
  * @package Redux
  * @author  Dovy Paukstys
  * @class   Redux_Extension_Users
- * @version 4.5.18
+ * @version 4.5.20
  */
 
 defined( 'ABSPATH' ) || exit;
