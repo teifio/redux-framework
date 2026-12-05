@@ -1127,7 +1127,7 @@ if ( ! class_exists( 'Redux_Extension_Metaboxes', false ) ) {
 				if ( isset( $this->meta[ $id ][ $legacy_key ] ) && is_array( $this->meta[ $id ][ $legacy_key ] ) ) {
 					$fields = $this->collect_declared_fields( $this->boxes, false );
 
-					if ( ! empty( $fields['allowed'] ) ) {
+					if ( ! empty( $fields['allowed'] ) && ! isset( $fields['allowed'][ $legacy_key ] ) ) {
 						foreach ( $this->meta[ $id ][ $legacy_key ] as $key => $value ) {
 							if ( ! isset( $fields['allowed'][ $key ] ) ) {
 								continue;
@@ -1137,9 +1137,7 @@ if ( ! class_exists( 'Redux_Extension_Metaboxes', false ) ) {
 							update_post_meta( $id, $key, $value );
 						}
 
-						if ( ! isset( $fields['allowed'][ $legacy_key ] ) ) {
-							unset( $this->meta[ $id ][ $legacy_key ] );
-						}
+						unset( $this->meta[ $id ][ $legacy_key ] );
 
 						delete_post_meta( $id, $legacy_key );
 					}
