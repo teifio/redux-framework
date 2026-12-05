@@ -64,7 +64,6 @@ if ( ! class_exists( 'Redux_AJAX_Save', false ) ) {
 					echo wp_json_encode(
 						array(
 							'status' => esc_html__( 'Invalid request.  Please reload the page and try again.', 'redux-framework' ),
-							'action' => '',
 						)
 					);
 					die();

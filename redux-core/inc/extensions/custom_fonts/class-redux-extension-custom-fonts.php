@@ -256,7 +256,7 @@ if ( ! class_exists( 'Redux_Extension_Custom_Fonts' ) ) {
 		}
 
 		/**
-		 * Adds the appropriate mime types to WordPress
+		 * Adds the appropriate mime types to WordPress.
 		 *
 		 * @param array $existing_mimes Mine array.
 		 *
@@ -524,10 +524,9 @@ if ( ! class_exists( 'Redux_Extension_Custom_Fonts' ) ) {
 					array(
 						'.zip',
 						'.ttf',
-						'.woff',
 						'.woff2',
+						'.woff',
 						'.eot',
-						'.svg',
 						'.otf',
 					),
 					'',
@@ -592,7 +591,7 @@ if ( ! class_exists( 'Redux_Extension_Custom_Fonts' ) ) {
 				$this->generate_css();
 
 				wp_delete_attachment( $attachment_id, true );
-			} elseif ( 'svg+xml' === $subtype || 'vnd.ms-fontobject' === $subtype || 'x-font-ttf' === $subtype || 'ttf' === $subtype || 'otf' === $subtype || 'font-woff' === $subtype || 'font-woff2' === $subtype || 'application-octet-stream' === $subtype || 'octet-stream' === $subtype ) {
+			} elseif ( 'vnd.ms-fontobject' === $subtype || 'x-font-ttf' === $subtype || 'ttf' === $subtype || 'otf' === $subtype || 'font-woff' === $subtype || 'font-woff2' === $subtype || 'application-octet-stream' === $subtype || 'octet-stream' === $subtype ) {
 				foreach ( $complete as $test ) {
 					if ( $subtype !== $test ) {
 						if ( ! isset( $output[ $test ] ) ) {

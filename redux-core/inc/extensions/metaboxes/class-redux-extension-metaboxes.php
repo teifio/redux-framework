@@ -177,16 +177,8 @@ if ( ! class_exists( 'Redux_Extension_Metaboxes', false ) ) {
 			$this->extension_url = site_url( str_replace( trailingslashit( str_replace( '\\', '/', ABSPATH ) ), '', $this->extension_dir ) );
 
 			// Only run metaboxes on the pages/posts, not the front-end.
-			// The DOING_AJAX check allows for redux_post_meta to work inside
-			// AJAX calls. - kp.
-			if ( 'post-new.php' !== $pagenow && 'post.php' !== $pagenow ) {
-				if ( is_admin() ) {
-					if ( defined( 'DOING_AJAX' ) && ! DOING_AJAX ) {
-						return;
-					}
-
-					return;
-				}
+			if ( is_admin() && 'post-new.php' !== $pagenow && 'post.php' !== $pagenow ) {
+				return;
 			}
 
 			if ( 'wp-cron.php' === $pagenow || 'wp-comments-post.php' === $pagenow ) {

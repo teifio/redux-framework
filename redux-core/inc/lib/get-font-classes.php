@@ -67,12 +67,12 @@ function redux_fa_icons(): string {
 	$icons = array();
 
 	foreach ( $json as $icon => $value ) {
-		if ( ! preg_match( '/^[a-z0-9-]+$/', (string) $icon ) || ! isset( $value->styles ) || ! is_array( $value->styles ) ) {
+		if ( ! preg_match( '/^[a-z0-9-]+$/D', (string) $icon ) || ! isset( $value->styles ) || ! is_array( $value->styles ) ) {
 			continue;
 		}
 
 		foreach ( $value->styles as $style ) {
-			if ( ! is_string( $style ) || ! preg_match( '/^[a-z]+$/', $style ) ) {
+			if ( ! is_string( $style ) || ! preg_match( '/^[a-z]+$/D', $style ) ) {
 				continue;
 			}
 
