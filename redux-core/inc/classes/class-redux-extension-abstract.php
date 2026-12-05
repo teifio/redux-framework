@@ -307,13 +307,19 @@ abstract class Redux_Extension_Abstract {
 					}
 
 					foreach ( $sub_fields as $sub_field ) {
-						if ( ! empty( $sub_field['id'] ) ) {
-							$result['allowed'][ $sub_field['id'] ] = true;
+						if ( empty( $sub_field['id'] ) ) {
+							continue;
+						}
 
-							if ( $resolve_option ) {
-								$result['options'][ $sub_field['id'] ]  = $resolve_option( $sub_field['id'] );
-								$result['defaults'][ $sub_field['id'] ] = $this->options_defaults[ $sub_field['id'] ] ?? '';
-							}
+						if ( $check_permissions && ! empty( $sub_field['permissions'] ) && ! Redux_Helpers::current_user_can( $sub_field['permissions'] ) ) {
+							continue;
+						}
+
+						$result['allowed'][ $sub_field['id'] ] = true;
+
+						if ( $resolve_option ) {
+							$result['options'][ $sub_field['id'] ]  = $resolve_option( $sub_field['id'] );
+							$result['defaults'][ $sub_field['id'] ] = $this->options_defaults[ $sub_field['id'] ] ?? '';
 						}
 					}
 				}
