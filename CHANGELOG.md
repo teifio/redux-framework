@@ -2,6 +2,12 @@
 
 ## 4.5.20
 * Fixed: Color scheme CSS output contains HTML entities.
+* Fixed: Authenticated (Subscriber+) stored XSS via the value of an icon `select` field. Thanks, Maciej Komorowski.
+* Fixed: Authenticated (Contributor+) PHP object injection via post meta in the Metaboxes extension. Thanks, Karthik Ramakrishnan.
+* Fixed: Authenticated (Author+) stored XSS via SVG upload. The Custom Fonts extension no longer adds SVG to the allowed upload types, and only adds font types for users with panel permissions. Thanks, Naiches.
+* Fixed: A user with access to one options panel could save the options of another panel. Thanks, vuxvinh.
+* Fixed: The `get-font-classes.php` build script could be run through a web request. It is no longer included in the release package.
+* Fixed: Authenticated (Subscriber+) stored XSS via the `gradient-angle` value of a `color_gradient` field. Thanks, Maciej Komorowski.
 * Release date: November 25, 2026
 
 ## 4.5.19

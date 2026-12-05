@@ -26,7 +26,7 @@ if ( ! class_exists( 'Redux_Extension_Taxonomy' ) ) {
 		 *
 		 * @var string
 		 */
-		public static $version = '4.5.18';
+		public static $version = '4.5.20';
 
 		/**
 		 * Extension friendly name.
