@@ -161,6 +161,8 @@ if ( ! class_exists( 'Redux_Extension_Taxonomy' ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ), 20 );
 
 			if ( in_array( $pagenow, $this->pagenows, true ) ) {
+				$this->parent->never_save_to_db = true;
+
 				// phpcs:ignore WordPress.NamingConventions.ValidHookName
 				add_filter( "redux/{$this->parent->args['opt_name']}/localize", array( $this, 'localize_options' ) );
 
